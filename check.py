@@ -31,7 +31,7 @@ for website in websites:
             if_any_down= True
         print(f"{website:<45} {status:<10} {response.status_code<8} {response_time:.2f} ms")
 
-    except requests.exceptions.RequestsException:
+    except requests.exceptions.RequestException:
         if_any_down = True
         print(f"{website:<45} {status:'DOWN':<10} {'N/A':<8} Request FAiled")
 
