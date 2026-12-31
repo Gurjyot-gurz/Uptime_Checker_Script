@@ -29,11 +29,11 @@ for website in websites:
             status= "DOWN"
         if status == "DOWN":
             if_any_down= True
-        print(f"{website:<45} {status:<10} {response.status_code<8} {response_time:.2f} ms")
+        print(f"{website:<45} {status:<10} {response.status_code:<8} {response_time:.2f} ms")
 
-    except requests.exceptions.RequestException:
-        if_any_down = True
-        print(f"{website:<45} {status:'DOWN':<10} {'N/A':<8} Request FAiled")
+    except requests.exceptions.RequestException as error:
+        print(f"{website:<45} {'DOWN':<10} {'N/A':<8} Request FAiled")
+        print("Error: ", error)
 
 if if_any_down:
     sys.exit(1)
