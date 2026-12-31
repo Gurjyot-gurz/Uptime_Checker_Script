@@ -2,6 +2,9 @@ import requests
 import time
 import sys
 
+import argparse
+import json
+
 with open("sites.txt", "r") as file:
     websites = file.readlines()
 
