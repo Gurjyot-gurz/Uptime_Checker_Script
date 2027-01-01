@@ -23,6 +23,7 @@ websites = [site.strip() for site in websites]
 websites = [site for site in websites if site]
 
 if_any_down = False
+results = []
 
 print("\nWebsite Status!\n")
 
@@ -43,11 +44,40 @@ for website in websites:
             status= "DOWN"
         if status == "DOWN":
             if_any_down= True
-        print(f"{website:<45} {status:<10} {response.status_code:<8} {response_time:.2f} ms")
+
+        results.append({
+            "website":website,
+            "status":status,
+            "status_code":response.status_code,
+            "response_time_in_ms":round(response_time, 2)})
 
     except requests.exceptions.RequestException as error:
-        print(f"{website:<45} {'DOWN':<10} {'N/A':<8} Request FAiled")
-        print("Error: ", error)
+        end_time = time.perf_counter()
+        response_time = (end_time - start_time) * 1000
+        if_any_down -  True
+
+        results.append({
+            "website":website,
+            "status":"DOWN",
+            "status_code":None,
+            "response_time_in_ms":round(response_time,2),
+            "error":str(error)})
+
+if args.json:
+    print(json.dumps(results, indent=4))
+else:
+    print("\nWebbsite Status!\n")
+    print(f"{'WEBSITE':<45} {'STATUS':<10} {'CODE':<8} {'TIME'}")
+    print("-" * 85)
+    for result in results:
+          print(
+              f"{result['website']:<45} "
+              f"{result['status']:<10} "
+              f"{str(result['status_code']):<8} "
+              f"{result['response_time_in_ms']:.2f} ms"
+              )
 
 if if_any_down:
     sys.exit(1)
+else:
+    sys.exit(0)
