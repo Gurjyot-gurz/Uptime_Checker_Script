@@ -25,12 +25,6 @@ websites = [site for site in websites if site]
 if_any_down = False
 results = []
 
-print("\nWebsite Status!\n")
-
-print(f"{'WeBSITE':<45} {'STATUS':<10} {'CODE':<8} {'TIME'}")
-
-print("-" * 85)
-
 for website in websites:
     try:
         start_time = time.perf_counter()
