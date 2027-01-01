@@ -5,6 +5,17 @@ import sys
 import argparse
 import json
 
+parser = argparse.ArgumentParser(
+        description = "Checking the status of Websites")
+
+parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Displaying output in JSON Format")
+args = parser.parse_args()
+
+
+
 with open("sites.txt", "r") as file:
     websites = file.readlines()
 
