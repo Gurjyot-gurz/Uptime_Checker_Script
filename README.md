@@ -105,6 +105,38 @@ https://www.python.org
 
 You can add or remove URLs from this file without modifying the python script.
 
+## 🎥 Project Demo
+Watch the project demonstration to see the Website Status Checker in action.
+
+https://github.com/Gurjyot-gurz/Uptime_Checker_Script/images/web_check.webm
+
+## 📸 Screenshots
+
+1. Sites.txt File Content
+![Displays the list of websites to be checked.](https://github.com/Gurjyot-gurz/Uptime_Checker_Script/images/sites_file.png)
+
+2. Python File Script Logic
+The below script is the complete logic used for the Web Status Checking.
+![Python Scriting File Part 1](https://github.com/Gurjyot-gurz/Uptime_Checker_Script/images/check_file_1.png)
+![Python Scripting File Part 2](https://github.com/Gurjyot-gurz/Uptime_Checker_Script/images/check_file_2.png)
+
+1. Website Status Checker – Table Output
+
+Displays website URLs, their UP/DOWN status, HTTP status codes, and response time.
+
+![Displays the command python3 check.py output as table.](https://github.com/Gurjyot-gurz/Uptime_Checker_Script/images/cmd_1.png)
+
+2. JSON Output
+
+Displays website monitoring results in structured JSON format, including error details for unreachable websites.
+
+![Displays the command python3 check.py --json output as JSON Format.](https://github.com/Gurjyot-gurz/Uptime_Checker_Script/images/cmd_2.png)
+
+3. Exit Code Output if any servers are DOWN
+
+Displays exit code, if the any status id DOWN. Python exits code as 1. If all the status are UP, exit code will be 0.
+![Display the command python3 check.py; echo $? ](https://github.com/Gurjyot-gurz/Uptime_Checker_Script/images/cmd_3.png)
+
 # 👨‍💻 Author
 Gurjyot Singh
 
