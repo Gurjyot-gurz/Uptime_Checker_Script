@@ -108,7 +108,7 @@ You can add or remove URLs from this file without modifying the python script.
 ## 🎥 Project Demo
 Watch the project demonstration to see the Website Status Checker in action.
 
-![Watch Demo](/images/web_check.webm)
+[![Watch Demo](/images/web_check.webm)](https://github.com/user-attachments/assets/d77a1a8d-f298-40d5-86e7-5db530d0161c)
 
 ## 📸 Screenshots
 
